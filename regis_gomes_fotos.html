@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regis Gomes Fotos — Estúdio Fotográfico Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --t50:#F7F3EE;--t100:#EDE4D8;--t200:#D9C9B0;--t400:#B8956A;--t600:#8B6340;--t800:#4A3220;--t900:#2A1C10;
+      --sand:#F2EBE0;--ww:#FAF8F5;--muted:#9B8E82;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Jost',sans-serif;background:var(--ww);color:var(--t800);min-height:100vh}
+
+    /* NAV */
+    nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;border-bottom:0.5px solid var(--t200);background:var(--ww);position:sticky;top:0;z-index:100}
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:300;letter-spacing:0.15em;color:var(--t800);text-transform:uppercase}
+    .logo span{color:var(--t400)}
+    .nav-links{display:flex;gap:1.8rem;align-items:center}
+    .nav-links a{font-size:0.75rem;font-weight:400;letter-spacing:0.1em;color:var(--muted);text-decoration:none;text-transform:uppercase;cursor:pointer;transition:color 0.2s}
+    .nav-links a:hover{color:var(--t600)}
+    .cart-btn{display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;color:var(--t600);text-transform:uppercase;cursor:pointer;border:0.5px solid var(--t400);padding:0.45rem 1.1rem;border-radius:2px;transition:all 0.2s;background:transparent}
+    .cart-btn:hover{background:var(--t400);color:white}
+    .cart-count{background:var(--t600);color:white;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:500}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;overflow:hidden}
+    .hero-text{display:flex;flex-direction:column;justify-content:center;padding:4rem 3.5rem;background:var(--ww)}
+    .hero-tag{font-size:0.68rem;font-weight:400;letter-spacing:0.25em;color:var(--t400);text-transform:uppercase;margin-bottom:1.2rem}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;line-height:1.1;color:var(--t800);margin-bottom:1.2rem}
+    .hero-title em{font-style:italic;color:var(--t400)}
+    .hero-desc{font-size:0.9rem;font-weight:300;line-height:1.8;color:var(--muted);max-width:360px;margin-bottom:2rem}
+    .hero-cta{display:inline-flex;align-items:center;gap:0.8rem;background:var(--t800);color:white;font-size:0.75rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 1.8rem;border-radius:2px;cursor:pointer;transition:background 0.2s;border:none;font-family:'Jost',sans-serif}
+    .hero-cta:hover{background:var(--t600)}
+    .hero-visual{background:var(--t100);display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;position:relative;overflow:hidden}
+    .hero-bg-text{position:absolute;top:1.5rem;left:2rem;font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:300;color:var(--t200);line-height:1;pointer-events:none;user-select:none}
+    .hero-card{background:var(--ww);border-radius:4px;padding:1.5rem;position:relative;z-index:1;border-left:3px solid var(--t400)}
+    .hero-card-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+    .hero-card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--t800);margin-bottom:0.8rem}
+    .hero-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+    .htag{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.7rem;border:0.5px solid var(--t400);color:var(--t600);border-radius:2px}
+
+    /* HOW */
+    .how{padding:4rem 3rem;background:var(--sand);text-align:center}
+    .section-label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--t400);margin-bottom:0.6rem}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--t800);margin-bottom:2.5rem}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:860px;margin:0 auto}
+    .step-num{width:44px;height:44px;border-radius:50%;border:1px solid var(--t400);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--t600);margin:0 auto 0.8rem}
+    .step-title{font-size:0.82rem;font-weight:500;color:var(--t800);margin-bottom:0.4rem}
+    .step-desc{font-size:0.75rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+    /* PACKAGES */
+    .packages{padding:4rem 3rem;background:var(--ww)}
+    .packages-header{text-align:center;margin-bottom:2.5rem}
+    .pkg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:580px;margin:0 auto}
+    .pkg-card{border:0.5px solid var(--t200);border-radius:4px;padding:2rem;transition:border-color 0.2s;cursor:pointer;position:relative;text-align:center}
+    .pkg-card:hover{border-color:var(--t400)}
+    .pkg-card.active-pkg{border:1.5px solid var(--t600)}
+    .pkg-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--t600);color:white;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.25rem 1rem;border-radius:2px;white-space:nowrap}
+    .pkg-name{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+    .pkg-price{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--t800);line-height:1}
+    .pkg-price sup{font-size:1rem;vertical-align:super}
+    .pkg-photos{font-size:0.82rem;color:var(--t400);margin:0.4rem 0 1.2rem}
+    .pkg-features{list-style:none;margin-bottom:1.5rem;text-align:left}
+    .pkg-features li{font-size:0.76rem;color:var(--muted);padding:0.35rem 0;border-bottom:0.5px solid var(--t100);display:flex;align-items:center;gap:0.5rem;font-weight:300}
+    .pkg-features li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--t400);flex-shrink:0}
+    .pkg-select{width:100%;padding:0.7rem;border:0.5px solid var(--t400);background:transparent;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--t600);cursor:pointer;border-radius:2px;transition:all 0.2s}
+    .pkg-select:hover,.pkg-card.active-pkg .pkg-select{background:var(--t800);color:white;border-color:var(--t800)}
+
+    /* CATALOG */
+    .catalog{padding:4rem 2.5rem;background:var(--sand)}
+    .catalog-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .main-tabs{display:flex;gap:0.3rem}
+    .main-tab{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.55rem 1.4rem;border:0.5px solid transparent;border-radius:2px;cursor:pointer;transition:all 0.2s;color:var(--muted);font-family:'Jost',sans-serif;background:transparent;font-weight:500}
+    .main-tab.active{background:var(--t800);color:white;border-color:var(--t800)}
+    .main-tab:hover:not(.active){border-color:var(--t400);color:var(--t800)}
+    .sub-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;min-height:34px}
+    .sub-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-right:0.3rem;white-space:nowrap}
+    .sub-tabs{display:flex;gap:0.3rem;flex-wrap:wrap}
+    .sub-tab{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.9rem;border:0.5px solid var(--t200);border-radius:2px;cursor:pointer;transition:all 0.2s;color:var(--muted);font-family:'Jost',sans-serif;background:var(--ww)}
+    .sub-tab.active{border-color:var(--t400);color:var(--t600);background:var(--t50)}
+    .sub-tab:hover:not(.active){border-color:var(--t400);color:var(--t800)}
+    .sub-divider{width:1px;height:20px;background:var(--t200);margin:0 0.3rem}
+    .quota-bar{margin-bottom:1.5rem;padding:0.8rem 1rem;background:var(--ww);border-radius:4px;border:0.5px solid var(--t200);display:flex;align-items:center;gap:1rem}
+    .quota-label{font-size:0.72rem;color:var(--muted);letter-spacing:0.05em;flex:1}
+    .quota-count{font-size:0.88rem;font-weight:500;color:var(--t600)}
+    .quota-hint{font-size:0.68rem;color:var(--t400)}
+    .model-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+    .model-card{background:var(--ww);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform 0.2s;border:0.5px solid var(--t200)}
+    .model-card:hover{transform:translateY(-2px)}
+    .model-card.selected{border:1.5px solid var(--t600)}
+    .model-img{width:100%;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .model-sel-badge{position:absolute;top:0.5rem;right:0.5rem;background:var(--t600);color:white;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:2px;display:none}
+    .model-card.selected .model-sel-badge{display:block}
+    .sub-chip{position:absolute;bottom:0.5rem;left:0.5rem;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:2px}
+    .model-info{padding:0.7rem}
+    .model-name{font-size:0.78rem;font-weight:500;color:var(--t800);margin-bottom:0.15rem}
+    .model-desc{font-size:0.63rem;color:var(--muted);line-height:1.4;margin-bottom:0.5rem}
+    .add-model-btn{font-size:0.63rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.6rem;border:0.5px solid var(--t400);color:var(--t600);border-radius:2px;cursor:pointer;background:transparent;font-family:'Jost',sans-serif;transition:all 0.2s;width:100%}
+    .add-model-btn:hover,.model-card.selected .add-model-btn{background:var(--t600);color:white;border-color:var(--t600)}
+
+    /* CONTACT */
+    .contact{padding:4rem 3rem;background:var(--ww)}
+    .contact-inner{max-width:680px;margin:0 auto}
+    .contact-header{text-align:center;margin-bottom:2.5rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .form-group{margin-bottom:1rem}
+    label{display:block;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.35rem}
+    input,select,textarea{width:100%;padding:0.7rem 0.9rem;border:0.5px solid var(--t200);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.85rem;color:var(--t800);background:var(--ww);transition:border-color 0.2s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--t400)}
+    textarea{resize:vertical;min-height:90px}
+    .selected-summary{background:var(--sand);border-radius:4px;padding:1rem 1.2rem;margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;border:0.5px solid var(--t200)}
+    .ss-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+    .ss-value{font-size:0.85rem;color:var(--t800);font-weight:400;margin-top:0.15rem}
+    .upload-zone{border:1px dashed var(--t400);border-radius:4px;padding:2rem;text-align:center;cursor:pointer;transition:background 0.2s}
+    .upload-zone:hover{background:var(--t50)}
+    .upload-icon{font-size:1.5rem;margin-bottom:0.4rem;opacity:0.4}
+    .upload-text{font-size:0.82rem;color:var(--muted);font-weight:300}
+    .upload-hint{font-size:0.68rem;color:var(--t400);margin-top:0.3rem}
+    .submit-btn{width:100%;padding:0.95rem;background:var(--t800);color:white;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:background 0.2s;margin-top:1.2rem}
+    .submit-btn:hover{background:var(--t600)}
+
+    /* FOOTER */
+    footer{background:var(--t800);color:var(--t200);padding:2.5rem;text-align:center}
+    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem}
+    .footer-logo span{color:var(--t400)}
+    .footer-sub{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--t400);margin-bottom:1.5rem}
+    .footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem}
+    .footer-links a{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--t400);text-decoration:none;cursor:pointer}
+    .footer-copy{font-size:0.68rem;color:var(--t600)}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--t800);color:white;padding:0.7rem 1.3rem;border-radius:4px;font-size:0.78rem;transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:999;border-left:3px solid var(--t400)}
+    .toast.show{transform:translateY(0);opacity:1}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav{padding:1rem 1.2rem;flex-wrap:wrap;gap:0.8rem}
+      .nav-links{gap:1rem}
+      .hero{grid-template-columns:1fr}
+      .hero-visual{display:none}
+      .hero-text{padding:3rem 1.5rem}
+      .hero-title{font-size:2.5rem}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .pkg-grid{grid-template-columns:1fr}
+      .model-grid{grid-template-columns:repeat(2,1fr)}
+      .catalog{padding:3rem 1.2rem}
+      .contact{padding:3rem 1.2rem}
+      .form-row{grid-template-columns:1fr}
+      .selected-summary{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Regis <span>Gomes</span> Fotos</div>
+  <div class="nav-links">
+    <a href="#como">Como funciona</a>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#catalogo">Modelos</a>
+    <a href="#contato">Contato</a>
+    <div class="cart-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+      Pedido <div class="cart-count" id="cart-count">0</div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="topo">
+  <div class="hero-text">
+    <div class="hero-tag">Estúdio Fotográfico Virtual</div>
+    <h1 class="hero-title">Fotos que <em>contam</em> a sua história</h1>
+    <p class="hero-desc">Escolha o estilo dos seus sonhos, envie sua foto e receba imagens profissionais com toda a magia que esse momento merece.</p>
+    <button class="hero-cta" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver Modelos →</button>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-bg-text">RGF</div>
+    <div class="hero-card">
+      <div class="hero-card-label">Categorias disponíveis</div>
+      <div class="hero-card-title">Gestante & Infantil</div>
+      <div class="hero-tags">
+        <div class="htag">Estúdio</div>
+        <div class="htag">Campo</div>
+        <div class="htag">Praia</div>
+        <div class="htag">Artístico</div>
+        <div class="htag">Natural</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="section-label">Processo</div>
+  <h2 class="section-title">Como funciona</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Escolha o pacote</div>
+      <div class="step-desc">10 ou 20 fotos — selecione o que melhor cabe no seu momento</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Selecione os modelos</div>
+      <div class="step-desc">Navegue pelas categorias e escolha os estilos que te encantam</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Envie sua foto</div>
+      <div class="step-desc">Faça o upload de uma foto com boa iluminação e nitidez</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Receba o resultado</div>
+      <div class="step-desc">Em até 5 dias úteis suas fotos chegam prontas por e-mail</div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="pacotes">
+  <div class="packages-header">
+    <div class="section-label">Investimento</div>
+    <h2 class="section-title">Escolha seu pacote</h2>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card" id="pkg-10" onclick="selectPkg('pkg-10','10 Fotos',10,'R$ 67,00')">
+      <div class="pkg-name">Pacote Essencial</div>
+      <div class="pkg-price"><sup>R$</sup>67</div>
+      <div class="pkg-photos">10 fotos editadas</div>
+      <ul class="pkg-features">
+        <li>10 modelos à sua escolha</li>
+        <li>Alta resolução para impressão</li>
+        <li>Entrega em até 5 dias úteis</li>
+        <li>Arquivo digital</li>
+      </ul>
+      <button class="pkg-select">Selecionar Pacote</button>
+    </div>
+    <div class="pkg-card" id="pkg-20" onclick="selectPkg('pkg-20','20 Fotos',20,'R$ 97,00')">
+      <div class="pkg-badge">Mais escolhido</div>
+      <div class="pkg-name">Pacote Completo</div>
+      <div class="pkg-price"><sup>R$</sup>97</div>
+      <div class="pkg-photos">20 fotos editadas</div>
+      <ul class="pkg-features">
+        <li>20 modelos à sua escolha</li>
+        <li>Alta resolução para impressão</li>
+        <li>Entrega em até 5 dias úteis</li>
+        <li>Arquivo digital</li>
+        <li>1 revisão gratuita</li>
+      </ul>
+      <button class="pkg-select">Selecionar Pacote</button>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="catalog-top">
+    <div>
+      <div class="section-label">Catálogo</div>
+      <h2 class="section-title" style="margin-bottom:0">Modelos disponíveis</h2>
+    </div>
+    <div class="main-tabs">
+      <button class="main-tab active" onclick="selectMain('Gestante',this)">Gestante</button>
+      <button class="main-tab" onclick="selectMain('Infantil',this)">Infantil</button>
+    </div>
+  </div>
+
+  <div class="sub-row" id="sub-row">
+    <span class="sub-label">Ambiente:</span>
+    <div class="sub-divider"></div>
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="selectSub('Todos',this)">Todos</button>
+      <button class="sub-tab" onclick="selectSub('Estudio',this)">Estúdio</button>
+      <button class="sub-tab" onclick="selectSub('Campo',this)">Campo</button>
+      <button class="sub-tab" onclick="selectSub('Praia',this)">Praia</button>
+    </div>
+  </div>
+
+  <div class="quota-bar">
+    <div class="quota-label">Modelos selecionados</div>
+    <div class="quota-count" id="quota-count">0</div>
+    <div class="quota-hint" id="quota-hint">— Selecione um pacote para ver o limite</div>
+  </div>
+
+  <div class="model-grid" id="model-grid"></div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="contact-inner">
+    <div class="contact-header">
+      <div class="section-label">Pedido</div>
+      <h2 class="section-title">Finalize seu pedido</h2>
+    </div>
+    <div class="selected-summary">
+      <div>
+        <div class="ss-label">Pacote</div>
+        <div class="ss-value" id="ss-pkg">—</div>
+      </div>
+      <div>
+        <div class="ss-label">Modelos</div>
+        <div class="ss-value" id="ss-models">0 selecionado(s)</div>
+      </div>
+      <div>
+        <div class="ss-label">Valor</div>
+        <div class="ss-value" id="ss-price">—</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(00) 00000-0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Pacote escolhido</label>
+      <select id="form-pkg">
+        <option value="10">Pacote Essencial — 10 fotos — R$ 67,00</option>
+        <option value="20">Pacote Completo — 20 fotos — R$ 97,00</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Modelos selecionados</label>
+      <input type="text" id="form-models" placeholder="Selecione os modelos no catálogo acima" readonly style="font-size:0.76rem;color:var(--t600)">
+    </div>
+    <div class="form-group">
+      <label>Observações</label>
+      <textarea placeholder="Algum detalhe especial sobre o ensaio?"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Envie sua foto</label>
+      <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+        <div class="upload-icon">↑</div>
+        <div class="upload-text" id="upload-text">Clique para selecionar sua foto</div>
+        <div class="upload-hint">JPG, PNG ou HEIC — máx. 20MB</div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none" onchange="if(this.files[0])document.getElementById('upload-text').textContent='✓ '+this.files[0].name">
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Enviar Pedido →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Regis <span>Gomes</span> Fotos</div>
+  <div class="footer-sub">Estúdio Fotográfico Virtual</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">E-mail</a>
+  </div>
+  <div class="footer-copy">© 2025 Regis Gomes Fotos — Todos os direitos reservados</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MODELS = {
+  Gestante: [
+    {id:1,  sub:'Estudio', name:'Clássico Minimal',    desc:'Fundo branco limpo, iluminação suave lateral',                icon:'🤍', bg:'#F2EBE0'},
+    {id:2,  sub:'Estudio', name:'Drapeado Elegante',   desc:'Tecido fluido, pose dramática em fundo cinza',                icon:'🎞️', bg:'#EDE4D8'},
+    {id:3,  sub:'Estudio', name:'Luz & Sombra',        desc:'Contraste marcado, silhueta da barriga em destaque',          icon:'🕯️', bg:'#4A3220'},
+    {id:4,  sub:'Estudio', name:'Véu Dourado',         desc:'Véu translúcido com luz dourada direcionada',                 icon:'✨', bg:'#EDE4D8'},
+    {id:5,  sub:'Estudio', name:'Boho Studio',         desc:'Fundo texturizado, flores secas e renda',                     icon:'🌸', bg:'#D9C9B0'},
+    {id:6,  sub:'Estudio', name:'Minimalismo Urbano',  desc:'Paredes de concreto, look contemporâneo',                     icon:'🏛️', bg:'#D9C9B0'},
+    {id:7,  sub:'Estudio', name:'Aquarela Suave',      desc:'Fundo com pinceladas aquareladas ao fundo',                   icon:'🎨', bg:'#EDE4D8'},
+    {id:8,  sub:'Estudio', name:'Nude Art',            desc:'Pose artística com tecido e iluminação natural',              icon:'🌿', bg:'#F2EBE0'},
+    {id:9,  sub:'Estudio', name:'Flores e Espelhos',   desc:'Espelho oval, flores frescas e roupa branca',                 icon:'🪞', bg:'#EDE4D8'},
+    {id:10, sub:'Estudio', name:'Casal no Estúdio',    desc:'Mãe e pai juntos em fundo neutro elegante',                  icon:'💑', bg:'#D9C9B0'},
+    {id:11, sub:'Campo',   name:'Trigo Dourado',       desc:'Plantação de trigo ao entardecer, vestido longo',             icon:'🌾', bg:'#EDE4D8'},
+    {id:12, sub:'Campo',   name:'Pomar Florido',       desc:'Árvores com flores, luz filtrada pela folhagem',              icon:'🌸', bg:'#F2EBE0'},
+    {id:13, sub:'Campo',   name:'Lavanda Provence',    desc:'Campo de lavanda roxa, vestido branco fluido',                icon:'💜', bg:'#EDE4D8'},
+    {id:14, sub:'Campo',   name:'Girassóis',           desc:'Cercada de girassóis altos em tarde ensolarada',              icon:'🌻', bg:'#EDE4D8'},
+    {id:15, sub:'Campo',   name:'Pôr do Sol no Campo', desc:'Silhueta contra o horizonte dourado e aberto',               icon:'🌅', bg:'#B8956A'},
+    {id:16, sub:'Campo',   name:'Gramado Verde',       desc:'Gramado aberto, luz natural, vestido terroso',                icon:'🍃', bg:'#D9C9B0'},
+    {id:17, sub:'Campo',   name:'Cachoeira & Mata',    desc:'Riacho com pedras, folhagem exuberante ao redor',             icon:'💧', bg:'#EDE4D8'},
+    {id:18, sub:'Campo',   name:'Colinas ao Vento',    desc:'Morro aberto, vento no vestido, horizonte amplo',             icon:'🏔️', bg:'#F2EBE0'},
+    {id:19, sub:'Campo',   name:'Bosque Encantado',    desc:'Entre árvores antigas, luz pontilhada pela sombra',           icon:'🌳', bg:'#D9C9B0'},
+    {id:20, sub:'Campo',   name:'Fazenda Vintage',     desc:'Celeiro de madeira, flores silvestres ao fundo',              icon:'🏡', bg:'#EDE4D8'},
+    {id:21, sub:'Praia',   name:'Areia Fina',          desc:'Areia branca, vestido leve ao vento, luz de tarde',           icon:'🏖️', bg:'#EDE4D8'},
+    {id:22, sub:'Praia',   name:'Ondas ao Pôr do Sol', desc:'Pés na areia molhada, silhueta no contraluz',                icon:'🌊', bg:'#B8956A'},
+    {id:23, sub:'Praia',   name:'Piscina Natural',     desc:'Piscina de mar em rocha, água cristalina',                    icon:'💎', bg:'#D9C9B0'},
+    {id:24, sub:'Praia',   name:'Coqueiros & Rede',    desc:'Rede entre coqueiros, brisa e luz suave',                     icon:'🌴', bg:'#EDE4D8'},
+    {id:25, sub:'Praia',   name:'Barco Rústico',       desc:'Barco de madeira encalhado, céu azul ao fundo',               icon:'⛵', bg:'#F2EBE0'},
+    {id:26, sub:'Praia',   name:'Falésia Colorida',    desc:'Falésias ao fundo, areia quente no entardecer',               icon:'🧡', bg:'#EDE4D8'},
+    {id:27, sub:'Praia',   name:'Reflexo na Maré',     desc:'Lagoinha ou espelho d\'água, reflexo perfeito',               icon:'🌅', bg:'#D9C9B0'},
+    {id:28, sub:'Praia',   name:'Véu na Orla',         desc:'Véu longo ao vento, horizonte do oceano ao fundo',            icon:'🌬️', bg:'#F2EBE0'},
+    {id:29, sub:'Praia',   name:'Dunas & Deserto',     desc:'Dunas de areia dourada, tons quentes de entardecer',          icon:'🏜️', bg:'#B8956A'},
+    {id:30, sub:'Praia',   name:'Mar de Estrelas',     desc:'Praia noturna com reflexo das estrelas na maré baixa',        icon:'⭐', bg:'#4A3220'},
+  ],
+  Infantil: [
+    {id:31, sub:null, name:'Jardim Encantado',   desc:'Flores gigantes, fadas e cenário mágico colorido',         icon:'🌺', bg:'#EDE4D8'},
+    {id:32, sub:null, name:'Rei ou Rainha',      desc:'Trono decorado, coroa e manto real para a criança',        icon:'👑', bg:'#D9C9B0'},
+    {id:33, sub:null, name:'Circo Vintage',      desc:'Lona listrada, balões e fantasias de circo retrô',         icon:'🎪', bg:'#F2EBE0'},
+    {id:34, sub:null, name:'Bolo Smash',         desc:'Primeiro aniversário com bolo decorado e confete',         icon:'🎂', bg:'#EDE4D8'},
+    {id:35, sub:null, name:'Astronauta Kids',    desc:'Fundo espacial, traje de astronauta miniatura',            icon:'🚀', bg:'#D9C9B0'},
+    {id:36, sub:null, name:'Floresta Mágica',    desc:'Cogumelos, duendes e fundo de floresta encantada',         icon:'🍄', bg:'#EDE4D8'},
+    {id:37, sub:null, name:'Praia & Mar',        desc:'Areia, chapéu de palha e ondas ao fundo',                  icon:'🏖️', bg:'#F2EBE0'},
+    {id:38, sub:null, name:'Balões & Festa',     desc:'Parede de balões coloridos e roupa de festa especial',     icon:'🎈', bg:'#EDE4D8'},
+    {id:39, sub:null, name:'Cowboy Mirim',       desc:'Chapéu, bota e cenário do velho oeste country',            icon:'🤠', bg:'#D9C9B0'},
+    {id:40, sub:null, name:'Princesa & Castelo', desc:'Vestido de princesa, tiara e fundo de castelo encantado',  icon:'🏰', bg:'#EDE4D8'},
+  ]
+};
+
+const SUB_COLORS = {Estudio:'#8B6340', Campo:'#5C7A3E', Praia:'#3A7CA5'};
+const SUB_BG     = {Estudio:'rgba(139,99,64,0.18)', Campo:'rgba(92,122,62,0.15)', Praia:'rgba(58,124,165,0.15)'};
+
+let selectedPkg=null, selectedQty=0, selectedModels=new Set();
+let currentMain='Gestante', currentSub='Todos';
+
+function renderModels(){
+  const grid=document.getElementById('model-grid');
+  grid.innerHTML='';
+  let list=MODELS[currentMain];
+  if(currentMain==='Gestante' && currentSub!=='Todos') list=list.filter(m=>m.sub===currentSub);
+  list.forEach(m=>{
+    const sel=selectedModels.has(m.id);
+    const darkBg=m.bg==='#4A3220'||m.bg==='#B8956A';
+    const textColor=darkBg?'#FAF8F5':'#4A3220';
+    const chip=m.sub?`<div class="sub-chip" style="background:${SUB_BG[m.sub]};color:${SUB_COLORS[m.sub]}">${m.sub}</div>`:'';
+    const c=document.createElement('div');
+    c.className='model-card'+(sel?' selected':'');
+    c.innerHTML=`
+      <div class="model-img" style="background:${m.bg}">
+        <div style="font-size:2.6rem;margin-bottom:0.25rem">${m.icon}</div>
+        <div style="font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:${textColor};opacity:0.5">${currentMain}</div>
+        ${chip}
+        <div class="model-sel-badge">✓ Selecionado</div>
+      </div>
+      <div class="model-info">
+        <div class="model-name">${m.name}</div>
+        <div class="model-desc">${m.desc}</div>
+        <button class="add-model-btn" onclick="toggleModel(${m.id},'${m.name.replace(/'/g,"\\'")}',event)">${sel?'Remover':'+ Escolher'}</button>
+      </div>`;
+    grid.appendChild(c);
+  });
+}
+
+function selectMain(main,btn){
+  currentMain=main; currentSub='Todos';
+  document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const sr=document.getElementById('sub-row');
+  sr.style.display=main==='Gestante'?'flex':'none';
+  if(main==='Gestante'){
+    document.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.sub-tab')[0].classList.add('active');
+  }
+  renderModels();
+}
+
+function selectSub(sub,btn){
+  currentSub=sub;
+  document.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderModels();
+}
+
+function toggleModel(id,name,e){
+  e.stopPropagation();
+  if(selectedModels.has(id)){
+    selectedModels.delete(id);
+    showToast('Modelo removido do pedido');
+  } else {
+    if(selectedQty>0 && selectedModels.size>=selectedQty){
+      showToast('Limite do pacote atingido! Remova um modelo ou troque de pacote.');
+      return;
+    }
+    selectedModels.add(id);
+    showToast('Modelo adicionado ao pedido ✓');
+  }
+  updateAll(); renderModels();
+}
+
+function selectPkg(pkgId,name,qty,price){
+  document.querySelectorAll('.pkg-card').forEach(c=>c.classList.remove('active-pkg'));
+  document.getElementById(pkgId).classList.add('active-pkg');
+  selectedPkg=name; selectedQty=qty;
+  document.getElementById('ss-pkg').textContent=name;
+  document.getElementById('ss-price').textContent=price;
+  document.getElementById('quota-hint').textContent='de '+qty+' disponíveis no pacote';
+  document.getElementById('form-pkg').value=qty;
+  showToast('Pacote '+name+' selecionado!');
+  updateAll();
+}
+
+function updateAll(){
+  const n=selectedModels.size;
+  document.getElementById('cart-count').textContent=n;
+  document.getElementById('ss-models').textContent=n+' selecionado(s)';
+  document.getElementById('quota-count').textContent=n;
+  const names=[];
+  Object.values(MODELS).flat().forEach(m=>{if(selectedModels.has(m.id))names.push(m.name)});
+  document.getElementById('form-models').value=names.join(', ');
+}
+
+function submitForm(){
+  showToast('Pedido enviado com sucesso! Entraremos em contato em breve ✓');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+renderModels();
+</script>
+</body>
+</html>
